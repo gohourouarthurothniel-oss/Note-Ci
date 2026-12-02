@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mes notes — Bloc-Notes</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">Bloc-Notes</a>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="notes.html" class="nav-link active">Mes notes</a>
+          <a href="apropos.html" class="nav-link">À propos</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-container">
+      <aside class="notes-sidebar">
+        <div class="sidebar-top">
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            class="search-input"
+            placeholder="Rechercher une note..."
+          />
+          <button type="button" id="btn-new-note" class="btn btn-primary">
+            Nouvelle note
+          </button>
+        </div>
+        <p id="status-message" class="status-message hidden"></p>
+        <ul id="notes-list" class="notes-list"></ul>
+      </aside>
+
+      <section class="editor-panel">
+        <form id="note-form" class="note-form">
+          <input type="hidden" id="note-id" name="id" />
+
+          <div class="form-group">
+            <label for="note-title" class="form-label">Titre</label>
+            <input
+              type="text"
+              id="note-title"
+              name="title"
+              class="form-input"
+              placeholder="Titre de la note"
+              required
+            />
+          </div>
+
+          <div class="form-group form-group-grow">
+            <label for="note-content" class="form-label">Contenu</label>
+            <textarea
+              id="note-content"
+              name="content"
+              class="form-textarea"
+              placeholder="Écris ta note ici..."
+            ></textarea>
+          </div>
+
+          <div class="editor-footer">
+            <span id="note-updated" class="note-updated"></span>
+            <div class="editor-actions">
+              <button
+                type="button"
+                id="btn-delete-note"
+                class="btn btn-danger hidden"
+              >
+                Supprimer
+              </button>
+              <button type="submit" id="btn-save-note" class="btn btn-primary">
+                Enregistrer
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-text">&copy; 2026 Bloc-Notes — Projet collaboratif</p>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
