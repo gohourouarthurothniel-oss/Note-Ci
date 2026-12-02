@@ -1,6 +1,6 @@
 # DESCRIPTION:
 
-NoteCi est une application web légère de prise de notes conçue sans base de données. Elle est conçue en HTML, CSS et JavaScript pur reliée à un script PHP qui assure la lecture et l'enregistrement des notes dans un fichier JSON aui nous sert de BD.
+NoteCi est une application web légère de prise de notes conçue sans base de données. Elle est conçue en HTML, CSS et JavaScript pur reliée à un script PHP qui assure la lecture et l'enregistrement des notes dans un fichier JSON qui nous sert de BD.
 
 L'application se compose de trois pages principales :
 
