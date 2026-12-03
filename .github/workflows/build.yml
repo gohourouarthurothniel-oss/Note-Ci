@@ -1,0 +1,64 @@
+name: Release de NOTECI
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Lint
+        run: php tests/lint.php
+
+  tests:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Lancer les tests
+        run: php tests/run.php
+
+  build-and-release:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Préparer l'archive du build
+        run: |
+          mkdir -p build
+          cp -r index.html notes.html apropos.html api.php assets data Dockerfile .dockerignore build/
+          rm -f build/data/notes.json
+          tar -czf blognote-build.tar.gz -C build .
+
+      - name: Construire et exporter l'image Docker (.tar)
+        run: |
+          docker build -t blognote:latest .
+          docker save -o blognote-image.tar blognote:latest
+
+      - name: Créer la Release et joindre les fichiers
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ### Lancer l'application avec Docker
+
+            1. Charger l'image :
+               `docker load -i blognote-image.tar`
+            2. Démarrer le conteneur :
+               `docker run -d -p 8000:80 --name blognote blognote:latest`
+            3. Ouvrir dans le navigateur : `http://localhost:8000`
+          files: |
+            blognote-build.tar.gz
+            blognote-image.tar

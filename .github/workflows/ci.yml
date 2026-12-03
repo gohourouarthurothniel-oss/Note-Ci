@@ -2,47 +2,28 @@ name: CI NOTECI
 
 on:
   push:
-    tags: ["v*"]
-
-permissions:
-  contents: write
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-  lint-and-test:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-      - name: Lint PHP
+      - name: Lint
         run: php tests/lint.php
-      - name: Lancer les tests
-        run: php tests/run.php
 
-  build-and-release:
-    needs: lint-and-test
+  tests:
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Préparer l'archive du build
-        run: |
-          mkdir -p build
-          cp -r index.html notes.html apropos.html api.php assets data Dockerfile .dockerignore build/
-          rm -f build/data/notes.json
-          tar -czf noteci-build.tar.gz -C build .
-
-      - name: Construire l'image Docker
-        run: |
-          docker build -t noteci:latest .
-          docker save -o noteci-image.tar noteci:latest
-
-      - name: Créer la Release
-        uses: softprops/action-gh-release@v2
+      - uses: shivammathur/setup-php@v2
         with:
-          generate_release_notes: true
-
-          files: |
-            noteci-build.tar.gz
-            noteci-image.tar
+          php-version: "8.3"
+      - name: Lancer les tests
+        run: php tests/run.php
