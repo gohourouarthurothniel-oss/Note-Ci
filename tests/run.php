@@ -20,7 +20,7 @@ function verifier(string $nom, bool $condition, string $detail = ''): void
 
 $racine = dirname(__DIR__);
 $dataDir = "$racine/data";
-$notesFile = "$dataDir/notes.json";
+$notesFile = "$dataDir/notes.example.json";
 
 // Sauvegarde de notes.json pour restaurer après les tests en écriture.
 $notesOriginal = file_exists($notesFile) ? file_get_contents($notesFile) : '[]';
