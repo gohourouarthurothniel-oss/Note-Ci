@@ -40,25 +40,18 @@ jobs:
           mkdir -p build
           cp -r index.html notes.html apropos.html api.php assets data Dockerfile .dockerignore build/
           rm -f build/data/notes.json
-          tar -czf blognote-build.tar.gz -C build .
+          tar -czf noteci-build.tar.gz -C build .
 
-      - name: Construire et exporter l'image Docker (.tar)
+      - name: Construire l'image Docker
         run: |
-          docker build -t blognote:latest .
-          docker save -o blognote-image.tar blognote:latest
+          docker build -t noteci:latest .
+          docker save -o noteci-image.tar noteci:latest
 
-      - name: Créer la Release et joindre les fichiers
+      - name: Créer la Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          body: |
-            ### Lancer l'application avec Docker
 
-            1. Charger l'image :
-               `docker load -i blognote-image.tar`
-            2. Démarrer le conteneur :
-               `docker run -d -p 8000:80 --name blognote blognote:latest`
-            3. Ouvrir dans le navigateur : `http://localhost:8000`
           files: |
-            blognote-build.tar.gz
-            blognote-image.tar
+            NoteCi-build.tar.gz
+            NoteCi-image.tar
